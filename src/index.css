@@ -1,0 +1,254 @@
+/* ROYAL PALACE MARQUEE - TRADITIONAL LUXURY PAKISTANI WEDDING DESIGN SYSTEM */
+
+:root {
+  /* Color Palette */
+  --bg-emerald-deep: #051A13;
+  --bg-emerald-rich: #0B2B20;
+  --bg-emerald-medium: #0F382B;
+  --bg-emerald-light: #164E3D;
+  
+  --gold-antique: #D4AF37;
+  --gold-warm: #C5A059;
+  --gold-bright: #E5C158;
+  --gold-dark: #8C6D23;
+  --gold-border: rgba(212, 175, 55, 0.3);
+  --gold-border-glow: rgba(229, 193, 88, 0.6);
+  --gold-gradient: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+  --gold-gradient-soft: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #C5A059 100%);
+
+  --ivory-pure: #FDFBF7;
+  --ivory-warm: #F8F5EE;
+  --ivory-soft: #FAF6F0;
+  --ivory-dark: #EFE9DE;
+  
+  --charcoal-deep: #161A19;
+  --charcoal-medium: #1C2120;
+  --charcoal-card: #242B29;
+  --text-muted: #8E9895;
+
+  /* Typography */
+  --font-heading-primary: 'Playfair Display', Georgia, serif;
+  --font-heading-secondary: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Shadows & Glass */
+  --glass-nav: rgba(5, 26, 19, 0.85);
+  --glass-card: rgba(15, 56, 43, 0.4);
+  --shadow-luxury: 0 20px 40px -15px rgba(0, 0, 0, 0.4), 0 0 15px rgba(212, 175, 55, 0.08);
+  --shadow-card: 0 10px 30px rgba(5, 26, 19, 0.25);
+  
+  /* Transitions */
+  --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Global Reset & Base Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  background-color: var(--bg-emerald-deep);
+  color: var(--ivory-warm);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  position: relative;
+  background: var(--bg-emerald-deep);
+  color: var(--ivory-warm);
+}
+
+/* Typography Helpers */
+.font-serif {
+  font-family: var(--font-heading-primary);
+}
+
+.font-garamond {
+  font-family: var(--font-heading-secondary);
+}
+
+.font-sans {
+  font-family: var(--font-body);
+}
+
+.text-gold-gradient {
+  background: var(--gold-gradient-soft);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-emerald-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dark);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-antique);
+}
+
+/* Traditional Decorative Borders & Motifs */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  content: '';
+  height: 1px;
+  width: 60px;
+  background: linear-gradient(90deg, transparent, var(--gold-antique), transparent);
+}
+
+.gold-diamond {
+  width: 8px;
+  height: 8px;
+  background: var(--gold-antique);
+  transform: rotate(45deg);
+  display: inline-block;
+}
+
+/* Glassmorphism Card Style */
+.card-luxury {
+  background: rgba(11, 43, 32, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--gold-border);
+  border-radius: 12px;
+  transition: var(--transition-smooth);
+}
+
+.card-luxury:hover {
+  border-color: var(--gold-antique);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(212, 175, 55, 0.12);
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2rem;
+  background: var(--gold-gradient-soft);
+  color: var(--bg-emerald-deep);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+  background: linear-gradient(135deg, #E5C158 0%, #FFF4C2 50%, #D4AF37 100%);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2rem;
+  background: rgba(253, 251, 247, 0.05);
+  color: var(--ivory-warm);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  border: 1px solid var(--gold-border);
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+.btn-secondary:hover {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: var(--gold-antique);
+  color: var(--gold-bright);
+  transform: translateY(-2px);
+}
+
+/* Container Utility */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Section Header Utility */
+.section-header {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 3.5rem auto;
+}
+
+.section-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-antique);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.section-title {
+  font-family: var(--font-heading-primary);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--ivory-pure);
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .section-title {
+    font-size: 3.25rem;
+  }
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--ivory-soft);
+  opacity: 0.85;
+  line-height: 1.7;
+}
+
+/* Keyframes for subtle entrance */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}

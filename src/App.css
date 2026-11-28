@@ -1,0 +1,63 @@
+/* Global Section Reveal Animations */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Utility classes referenced by components */
+.w-full { width: 100%; }
+.flex-1 { flex: 1; }
+.flex-shrink-0 { flex-shrink: 0; }
+.hidden { display: none; }
+
+@media (min-width: 768px) {
+  .md\:inline { display: inline; }
+}
+
+.text-gold-bright { color: var(--gold-bright); }
+.text-gold-antique { color: var(--gold-antique); }
+.text-gold-dark { color: var(--gold-dark); }
+
+.fill-gold-bright { fill: var(--gold-bright); }
+
+.opacity-50 { opacity: 0.5; }
+.opacity-30 { opacity: 0.3; }
+
+/* Focus styles for accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold-antique);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Image lazy loading fade */
+img {
+  transition: opacity 0.4s ease;
+}
+
+img[loading="lazy"] {
+  opacity: 0;
+}
+
+img[loading="lazy"].loaded,
+img:not([loading]) {
+  opacity: 1;
+}
+
+/* Smooth section transitions */
+section {
+  position: relative;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: var(--ivory-pure);
+}

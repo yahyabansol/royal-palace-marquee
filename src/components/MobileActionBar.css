@@ -1,0 +1,82 @@
+.mobile-action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  background: var(--charcoal-deep);
+  border-top: 1px solid var(--gold-border);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Only visible on mobile */
+@media (min-width: 1024px) {
+  .mobile-action-bar {
+    display: none;
+  }
+}
+
+.action-bar-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.8rem 0.5rem;
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-right: 1px solid var(--gold-border);
+  transition: var(--transition-smooth);
+}
+
+.action-bar-btn:last-child {
+  border-right: none;
+}
+
+.action-bar-btn.call {
+  color: var(--gold-bright);
+  background: rgba(11, 43, 32, 0.9);
+}
+
+.action-bar-btn.call:hover,
+.action-bar-btn.call:active {
+  background: rgba(212, 175, 55, 0.2);
+}
+
+.action-bar-btn.whatsapp {
+  color: #25D366;
+  background: rgba(11, 43, 32, 0.9);
+}
+
+.action-bar-btn.whatsapp:hover,
+.action-bar-btn.whatsapp:active {
+  background: rgba(37, 211, 102, 0.15);
+}
+
+.action-bar-btn.directions {
+  color: var(--ivory-soft);
+  background: rgba(11, 43, 32, 0.9);
+}
+
+.action-bar-btn.directions:hover,
+.action-bar-btn.directions:active {
+  background: rgba(253, 251, 247, 0.1);
+}
+
+/* Push page content above the bar on mobile */
+body {
+  padding-bottom: 0;
+}
+
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: 70px;
+  }
+}
