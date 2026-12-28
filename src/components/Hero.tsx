@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ChevronDown, Sparkles } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import './Hero.css';
 
 interface HeroProps {
@@ -11,8 +11,8 @@ export const Hero: React.FC<HeroProps> = ({ onPlanClick }) => {
     <section id="home" className="hero-section">
       <div className="hero-bg-container">
         <img
-          src="/images/exterior_parking.jpg"
-          alt="Royal Palace Marquee Abbottabad Exterior & Parking"
+          src="/images/royal_stage_mirrors.jpg"
+          alt="Royal Palace Marquee Abbottabad wedding stage with red flowers"
           className="hero-bg-image"
         />
         <div className="hero-overlay" />
@@ -22,35 +22,33 @@ export const Hero: React.FC<HeroProps> = ({ onPlanClick }) => {
       <div className="container hero-container">
         <div className="hero-content animate-fade-in">
           <div className="hero-badge">
-            <Sparkles size={14} className="text-gold-bright" />
-            <span>ROYAL PALACE MARQUEE • ABBOTTABAD</span>
-            <Sparkles size={14} className="text-gold-bright" />
+            <span>NAWAN SHEHR TOWN · ABBOTTABAD</span>
           </div>
 
           <h1 className="hero-title font-serif">
-            Where Every Celebration <br className="hidden md:inline" />
-            <span className="text-gold-gradient">Becomes a Royal Memory</span>
+            Royal Palace <br className="hidden md:inline" />
+            <span className="text-gold-gradient">Marquee</span>
           </h1>
 
           <p className="hero-description">
-            A distinguished destination for weddings, celebrations and memorable gatherings in Abbottabad.
+            Weddings and walimas on PCB Cricket Ground Road. See the hall, stage and dining area before you visit.
           </p>
 
           <div className="hero-cta-group">
             <a href="#spaces" className="btn-primary hero-btn-main">
-              <span>Explore Royal Palace</span>
+              <span>View the venue</span>
               <ArrowRight size={18} />
             </a>
 
             <button onClick={onPlanClick} className="btn-secondary hero-btn-sub">
-              <span>Plan Your Event</span>
+              <span>Check a date</span>
             </button>
           </div>
         </div>
       </div>
 
       <a href="#about" className="scroll-indicator" aria-label="Scroll down to About section">
-        <span className="scroll-text">DISCOVER MORE</span>
+        <span className="scroll-text">INSIDE THE HALL</span>
         <ChevronDown size={18} className="scroll-icon" />
       </a>
     </section>

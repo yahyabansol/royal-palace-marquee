@@ -117,12 +117,12 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ onPlanClick })
             </div>
             <div className="map-overlay-banner">
               <div>
-                <h4 className="map-banner-title font-serif">Planning Your Next Celebration?</h4>
-                <p className="map-banner-sub">Let Royal Palace be part of your special day in Abbottabad.</p>
+                <h4 className="map-banner-title font-serif">Is your date available?</h4>
+                <p className="map-banner-sub">Ask about the hall, catering and parking for your guest count.</p>
               </div>
               <button onClick={onPlanClick} className="btn-primary btn-sm">
                 <Calendar size={16} />
-                <span>Plan Your Event</span>
+                <span>Check a date</span>
               </button>
             </div>
           </div>

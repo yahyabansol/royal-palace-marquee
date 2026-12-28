@@ -28,7 +28,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick }) => {
     { name: 'Spaces', href: '#spaces' },
     { name: 'Events', href: '#events' },
     { name: 'Gallery', href: '#gallery' },
-    { name: 'Reviews', href: '#reviews' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -38,7 +37,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick }) => {
         <div className="container navbar-container">
           <a href="#home" className="navbar-logo">
             <div className="logo-crest">
-              <span className="logo-crown">👑</span>
             </div>
             <div className="logo-text">
               <span className="logo-main font-serif">ROYAL PALACE</span>
@@ -58,7 +56,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick }) => {
           <div className="navbar-actions">
             <button className="btn-primary btn-nav-cta" onClick={onBookClick}>
               <Calendar className="w-4 h-4" size={16} />
-              <span>Book an Event</span>
+              <span>Ask about dates</span>
             </button>
 
             <button
@@ -107,7 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick }) => {
             }}
           >
             <Calendar size={18} />
-            <span>Book an Event</span>
+            <span>Ask about dates</span>
           </button>
 
           <a href="tel:+923135620120" className="mobile-drawer-call">

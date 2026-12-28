@@ -11,32 +11,32 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ onPlanClick }) => 
     {
       icon: <Crown size={24} className="text-gold-bright" />,
       title: 'Weddings (Barat)',
-      desc: 'Ideal venue for grand wedding ceremonies with floral stage setups, bride & groom seating, and guest banqueting.'
+      desc: 'Discuss where the barat will enter and how to keep an aisle clear to the stage.'
     },
     {
       icon: <Heart size={24} className="text-gold-bright" />,
       title: 'Walima Receptions',
-      desc: 'Spacious marquee halls and dedicated dining arrangements tailored for traditional Walima celebrations.'
+      desc: 'Confirm the dinner time and how many tables to reserve for each family.'
     },
     {
       icon: <Users size={24} className="text-gold-bright" />,
       title: 'Family Gatherings',
-      desc: 'Welcoming space to bring extended family, relatives, and guests together in a comfortable environment.'
+      desc: 'Ask whether the tables can be grouped by family.'
     },
     {
       icon: <Gift size={24} className="text-gold-bright" />,
       title: 'Birthday Celebrations',
-      desc: 'A adaptable venue setting for hosting festive family milestone birthdays and anniversaries.'
+      desc: 'Allow room for a cake table and a spot for photos.'
     },
     {
       icon: <Briefcase size={24} className="text-gold-bright" />,
       title: 'Corporate Events',
-      desc: 'Suitable hall layouts for institutional meetings, annual dinners, seminars, and organizational functions.'
+      desc: 'Check microphone, seating and screen requirements before confirming a date.'
     },
     {
       icon: <Sparkles size={24} className="text-gold-bright" />,
       title: 'Special Functions',
-      desc: 'Versatile space for engagement events, dholki ceremonies, and custom family occasions.'
+      desc: 'Share your dholki or engagement plan so the venue can check the floor layout.'
     }
   ];
 
@@ -44,12 +44,12 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ onPlanClick }) => 
     <section id="events" className="events-section">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">CELEBRATE WITH US</span>
+          <span className="section-eyebrow">PLANNING NOTES</span>
           <h2 className="section-title">
-            Celebrate Every <span className="text-gold-gradient">Important Occasion</span>
+            What to ask <span className="text-gold-gradient">before booking</span>
           </h2>
           <p className="section-subtitle">
-            Royal Palace Marquee provides a distinguished backdrop for a wide spectrum of traditional ceremonies and functions.
+            Choose the questions that fit your event.
           </p>
         </div>
 
@@ -67,11 +67,11 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ onPlanClick }) => 
 
         <div className="events-cta-banner">
           <div className="cta-banner-content">
-            <h3 className="cta-banner-title font-serif">Planning a Special Function in Abbottabad?</h3>
-            <p className="cta-banner-text">Contact our management team to inquire about date availability and venue arrangements.</p>
+            <h3 className="cta-banner-title font-serif">Have a date in mind?</h3>
+            <p className="cta-banner-text">Include the date, event type and approximate guest count.</p>
           </div>
           <button onClick={onPlanClick} className="btn-primary">
-            <span>Inquire Now</span>
+            <span>Prepare enquiry</span>
             <ArrowRight size={16} />
           </button>
         </div>

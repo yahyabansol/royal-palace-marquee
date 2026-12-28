@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Maximize2, X, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import './Gallery.css';
 
 interface GalleryItem {
@@ -30,7 +30,7 @@ export const Gallery: React.FC = () => {
       category: 'stage',
       categoryLabel: 'Stage Setup',
       image: '/images/white_floral_gazebo.jpg',
-      caption: 'Ethereal white blossom gazebo stage with hanging fairy lights and carved ivory chaise lounge.'
+      caption: 'White floral gazebo stage with hanging fairy lights and carved ivory chaise lounge.'
     },
     {
       id: '3',
@@ -114,12 +114,12 @@ export const Gallery: React.FC = () => {
     <section id="gallery" className="gallery-section">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">AUTHENTIC PHOTOGRAPHY</span>
+          <span className="section-eyebrow">PHOTO GALLERY</span>
           <h2 className="section-title">
-            Explore the <span className="text-gold-gradient">Royal Palace</span>
+            Venue <span className="text-gold-gradient">photos</span>
           </h2>
           <p className="section-subtitle">
-            Actual venue photographs capturing our stage designs, dining setups, marquee grounds, and Abbottabad ambiance.
+            Select a photo for a closer look at the layout.
           </p>
         </div>
 
@@ -153,7 +153,6 @@ export const Gallery: React.FC = () => {
                 />
                 <div className="gallery-overlay">
                   <div className="gallery-badge">
-                    <Sparkles size={12} />
                     <span>{item.categoryLabel}</span>
                   </div>
                   <h3 className="gallery-item-title font-serif">{item.title}</h3>

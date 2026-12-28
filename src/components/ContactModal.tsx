@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Phone, MessageCircle, Navigation, Send, Calendar, Users, Sparkles, CheckCircle2 } from 'lucide-react';
+import { X, Phone, MessageCircle, Navigation, Send, Calendar, Users, CheckCircle2 } from 'lucide-react';
 import './ContactModal.css';
 
 interface ContactModalProps {
@@ -27,38 +27,39 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   const phoneNum = "+92 313 5620120";
   const directionsUrl = "https://www.google.com/maps/search/?api=1&query=Royal+Palace+Marquee+Abbottabad+PCB+Cricket+Ground+Rd";
   const whatsappUrl = `https://wa.me/923135620120?text=${encodeURIComponent(
-    `Assalamu Alaikum! I am interested in inquiring about booking Royal Palace Marquee Abbottabad.\nName: ${formData.name || 'Visitor'}\nEvent: ${formData.eventType}\nDate: ${formData.date || 'TBD'}\nMessage: ${formData.message}`
+    `Assalamu Alaikum, could you check availability at Royal Palace Marquee?\nName: ${formData.name || 'Visitor'}\nPhone: ${formData.phone}\nEvent: ${formData.eventType}\nDate: ${formData.date || 'TBD'}\nMessage: ${formData.message}`
   )}`;
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
+    <div className="modal-backdrop" onClick={() => { setSubmitted(false); onClose(); }}>
       <div className="contact-modal-card card-luxury" onClick={e => e.stopPropagation()}>
-        <button className="modal-close-btn" onClick={onClose} aria-label="Close modal">
+        <button className="modal-close-btn" onClick={() => { setSubmitted(false); onClose(); }} aria-label="Close modal">
           <X size={24} />
         </button>
 
         <div className="modal-header">
           <div className="modal-badge">
-            <Sparkles size={14} className="text-gold-bright" />
-            <span>DIRECT INQUIRY</span>
+            <span>EVENT ENQUIRY</span>
           </div>
-          <h2 className="modal-title font-serif">Planning Your Next Celebration?</h2>
+          <h2 className="modal-title font-serif">Is your date available?</h2>
           <p className="modal-subtitle">
-            Let Royal Palace Marquee be part of your special day in Abbottabad. Contact venue management directly.
+            Prepare a WhatsApp enquiry below.
           </p>
         </div>
 
         {submitted ? (
           <div className="modal-success-box">
             <CheckCircle2 size={54} className="text-gold-bright" />
-            <h3 className="success-title font-serif">Inquiry Ready!</h3>
+            <h3 className="success-title font-serif">Your draft is ready</h3>
             <p className="success-text">
-              Connect directly via WhatsApp or Phone to speak with our Abbottabad venue manager immediately.
+              Nothing has been sent. Open WhatsApp to review and send the message. The venue will confirm the date.
             </p>
+            <p>{formData.eventType} · {formData.date || "Date undecided"}</p>
+            <button type="button" className="btn-secondary" onClick={() => setSubmitted(false)}>Edit details</button>
             <div className="success-actions">
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-primary w-full">
                 <MessageCircle size={18} />
-                <span>Send via WhatsApp</span>
+                <span>Open WhatsApp</span>
               </a>
               <a href="tel:+923135620120" className="btn-secondary w-full">
                 <Phone size={18} />
@@ -84,7 +85,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             </div>
 
             <div className="form-divider">
-              <span>Or leave your event details below</span>
+              <span>Or prepare a message about your event</span>
             </div>
 
             <div className="form-grid">
@@ -140,7 +141,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             </div>
 
             <div className="form-group">
-              <label className="form-label">Additional Requirements or Message</label>
+              <label className="form-label">Guest count and any special requests</label>
               <textarea
                 rows={3}
                 placeholder="Mention any specific timing or setup preferences..."
@@ -152,7 +153,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
             <button type="submit" className="btn-primary w-full btn-submit">
               <Send size={18} />
-              <span>Submit Event Inquiry</span>
+              <span>Review enquiry</span>
             </button>
           </form>
         )}

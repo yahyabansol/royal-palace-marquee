@@ -18,7 +18,6 @@ export const Footer: React.FC<FooterProps> = ({ onBookClick }) => {
           {/* Brand Info */}
           <div className="footer-brand">
             <div className="footer-logo">
-              <span className="logo-crown">👑</span>
               <div className="logo-text">
                 <span className="logo-main font-serif">ROYAL PALACE</span>
                 <span className="logo-sub font-serif">MARQUEE</span>
@@ -26,12 +25,12 @@ export const Footer: React.FC<FooterProps> = ({ onBookClick }) => {
               </div>
             </div>
             <p className="footer-brand-desc">
-              A distinguished destination for weddings, Walima ceremonies, and memorable family gatherings in Abbottabad, Pakistan.
+              Wedding hall and covered dining area in Nawan Shehr Town, Abbottabad.
             </p>
             <div className="footer-cta-box">
               <button onClick={onBookClick} className="btn-primary btn-sm">
                 <Calendar size={16} />
-                <span>Book an Event</span>
+                <span>Ask about dates</span>
               </button>
             </div>
           </div>
@@ -45,7 +44,6 @@ export const Footer: React.FC<FooterProps> = ({ onBookClick }) => {
               <li><a href="#spaces">Venue Highlights</a></li>
               <li><a href="#events">Celebrations & Events</a></li>
               <li><a href="#gallery">Photo Gallery</a></li>
-              <li><a href="#reviews">Guest Reviews</a></li>
               <li><a href="#contact">Location & Contact</a></li>
             </ul>
           </div>
