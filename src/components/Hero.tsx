@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import './Hero.css';
 
 interface HeroProps {
@@ -7,16 +7,22 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onPlanClick }) => {
+  const photos = [
+    ['royal_stage_mirrors','Floral stage'],
+    ['indoor_dining_hall','Dining hall'],
+    ['yellow_stage_dancefloor','Dance floor'],
+    ['outdoor_buffet','Outdoor buffet'],
+  ];
+  const [photo, setPhoto] = React.useState(0);
+  const step = (delta:number) => setPhoto(i=>(i+delta+photos.length)%photos.length);
   return (
     <section id="home" className="hero-section">
       <div className="hero-bg-container">
         <img
-          src="/images/royal_stage_mirrors.jpg"
-          alt="Royal Palace Marquee Abbottabad wedding stage with red flowers"
-          className="hero-bg-image"
+          src={`/images/${photos[photo][0]}.jpg`} alt={photos[photo][1]} className="hero-bg-image"
         />
         <div className="hero-overlay" />
-        <div className="hero-pattern-overlay" />
+
       </div>
 
       <div className="container hero-container">
@@ -31,7 +37,7 @@ export const Hero: React.FC<HeroProps> = ({ onPlanClick }) => {
           </h1>
 
           <p className="hero-description">
-            Weddings and walimas on PCB Cricket Ground Road. See the hall, stage and dining area before you visit.
+            A wedding stage, a dining hall and room for the whole family on PCB Cricket Ground Road.
           </p>
 
           <div className="hero-cta-group">
@@ -41,16 +47,17 @@ export const Hero: React.FC<HeroProps> = ({ onPlanClick }) => {
             </a>
 
             <button onClick={onPlanClick} className="btn-secondary hero-btn-sub">
-              <span>Check a date</span>
+              <span>Ask about a date</span>
             </button>
           </div>
         </div>
       </div>
 
-      <a href="#about" className="scroll-indicator" aria-label="Scroll down to About section">
-        <span className="scroll-text">INSIDE THE HALL</span>
-        <ChevronDown size={18} className="scroll-icon" />
-      </a>
+      <div className="tour" role="group" aria-label="Venue photos">
+        <button aria-label="Previous photo" onClick={()=>step(-1)}><ChevronLeft/></button>
+        <span aria-live="polite">0{photo+1} / 04　{photos[photo][1]}</span>
+        <button aria-label="Next photo" onClick={()=>step(1)}><ChevronRight/></button>
+      </div>
     </section>
   );
 };

@@ -17,6 +17,17 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
     message: ''
   });
 
+  const ref = React.useRef<HTMLDialogElement>(null);
+  React.useEffect(()=>{
+    const dialog=ref.current;
+    if(!dialog || !isOpen) return;
+    dialog.showModal();
+    return ()=>dialog.close();
+  },[isOpen]);
+  React.useEffect(()=>{
+    if(isOpen && submitted) ref.current?.querySelector<HTMLElement>('.success-title')?.focus();
+  },[submitted,isOpen]);
+  const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Karachi'}).format(new Date());
   if (!isOpen) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -31,7 +42,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   )}`;
 
   return (
-    <div className="modal-backdrop" onClick={() => { setSubmitted(false); onClose(); }}>
+    <dialog ref={ref} aria-label="Event enquiry" onCancel={()=>{setSubmitted(false);onClose()}} className="modal-backdrop" onClick={() => { setSubmitted(false); onClose(); }}>
       <div className="contact-modal-card card-luxury" onClick={e => e.stopPropagation()}>
         <button className="modal-close-btn" onClick={() => { setSubmitted(false); onClose(); }} aria-label="Close modal">
           <X size={24} />
@@ -41,19 +52,20 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
           <div className="modal-badge">
             <span>EVENT ENQUIRY</span>
           </div>
-          <h2 className="modal-title font-serif">Is your date available?</h2>
+          <h2 className="modal-title font-serif">{submitted ? 'Review your enquiry' : 'Ask about a date'}</h2>
           <p className="modal-subtitle">
-            Prepare a WhatsApp enquiry below.
+            {submitted ? 'Check your details before opening WhatsApp.' : 'Prepare a WhatsApp enquiry. A date is optional.'}
           </p>
         </div>
 
         {submitted ? (
           <div className="modal-success-box">
             <CheckCircle2 size={54} className="text-gold-bright" />
-            <h3 className="success-title font-serif">Your draft is ready</h3>
+            <h3 tabIndex={-1} className="success-title font-serif">Your draft is ready</h3>
             <p className="success-text">
               Nothing has been sent. Open WhatsApp to review and send the message. The venue will confirm the date.
             </p>
+            <p style={{overflowWrap:"anywhere"}}>{formData.name} · {formData.phone}<br/>{formData.message}</p>
             <p>{formData.eventType} · {formData.date || "Date undecided"}</p>
             <button type="button" className="btn-secondary" onClick={() => setSubmitted(false)}>Edit details</button>
             <div className="success-actions">
@@ -90,8 +102,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
             <div className="form-grid">
               <div className="form-group">
-                <label className="form-label">Your Name</label>
-                <input
+                <label className="form-label" htmlFor="event-1">Your Name</label>
+                <input id="event-1"
                   type="text"
                   required
                   placeholder="e.g. Mr. Khan"
@@ -102,8 +114,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               </div>
 
               <div className="form-group">
-                <label className="form-label">Phone / WhatsApp Number</label>
-                <input
+                <label className="form-label" htmlFor="event-2">Phone / WhatsApp Number</label>
+                <input id="event-2"
                   type="tel"
                   required
                   placeholder="e.g. 0300 1234567"
@@ -114,8 +126,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               </div>
 
               <div className="form-group">
-                <label className="form-label">Event Type</label>
-                <select
+                <label className="form-label" htmlFor="event-3">Event Type</label>
+                <select id="event-3"
                   value={formData.eventType}
                   onChange={e => setFormData({ ...formData, eventType: e.target.value })}
                   className="form-input"
@@ -130,9 +142,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               </div>
 
               <div className="form-group">
-                <label className="form-label">Tentative Event Date</label>
-                <input
-                  type="date"
+                <label className="form-label" htmlFor="event-4">Tentative Event Date</label>
+                <input id="event-4"
+                  type="date" min={today}
                   value={formData.date}
                   onChange={e => setFormData({ ...formData, date: e.target.value })}
                   className="form-input"
@@ -141,8 +153,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             </div>
 
             <div className="form-group">
-              <label className="form-label">Guest count and any special requests</label>
-              <textarea
+              <label className="form-label" htmlFor="event-5">Guest count and any special requests</label>
+              <textarea id="event-5"
                 rows={3}
                 placeholder="Mention any specific timing or setup preferences..."
                 value={formData.message}
@@ -158,6 +170,6 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
           </form>
         )}
       </div>
-    </div>
+    </dialog>
   );
 };
