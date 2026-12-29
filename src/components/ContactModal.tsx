@@ -18,11 +18,12 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   });
 
   const ref = React.useRef<HTMLDialogElement>(null);
-  React.useEffect(()=>{
+  React.useLayoutEffect(()=>{
     const dialog=ref.current;
     if(!dialog || !isOpen) return;
+    const opener=document.activeElement;
     dialog.showModal();
-    return ()=>dialog.close();
+    return ()=>{dialog.close(); if(opener instanceof HTMLElement) opener.focus({preventScroll:true});};
   },[isOpen]);
   React.useEffect(()=>{
     if(isOpen && submitted) ref.current?.querySelector<HTMLElement>('.success-title')?.focus();

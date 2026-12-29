@@ -36,7 +36,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookClick }) => {
       <header className={`navbar ${isScrolled ? 'navbar-scrolled' : ''}`}>
         <div className="container navbar-container">
           <a href="#home" className="navbar-logo">
-            <div className="logo-crest">
+            <div className="logo-crest" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="#ffe3a2" strokeWidth="1.7" strokeLinejoin="round">
+                <path d="M6 21 3 10l8 5 5-10 5 10 8-5-3 11ZM7 25h18"/>
+                <circle cx="16" cy="16" r="1.4"/>
+              </svg>
             </div>
             <div className="logo-text">
               <span className="logo-main font-serif">ROYAL PALACE</span>
